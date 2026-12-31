@@ -1,0 +1,5 @@
+# Cloudflare Pages settings. The site is built into "out" by `npm run build`;
+# functions/ holds the contact form.
+name = "ctrlaltshamil"
+pages_build_output_dir = "out"
+compatibility_date = "2026-12-01"

@@ -1,26 +1,162 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:is(.dark *));
+/* Small laptops: wide enough for the pinned scenes, but with little height. */
+@custom-variant short {
+  @media (min-width: 1024px) and (max-height: 759px) {
+    @slot;
+  }
+}
+/* Phones held sideways. */
+@custom-variant squat {
+  @media (max-height: 500px) {
+    @slot;
+  }
+}
+
+/* Blurs and rises into place as the page opens. Plain CSS, so a headline shows
+   straight away instead of waiting for the page's code to load. */
+@utility arrive {
+  animation: arrive 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--wait, 0s)
+    backwards;
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: appear;
+  }
+}
+@keyframes arrive {
+  from {
+    opacity: 0.01;
+    filter: blur(var(--blur));
+    translate: 0 var(--rise);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0.01;
+  }
+}
+
+/* Gives a small link a finger-sized touch area without moving anything. */
+@utility tap {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.75rem -0.5rem;
+  }
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-jetbrains-mono);
+  --font-heading: var(--font-space-grotesk);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-neon-orange: var(--neon-orange);
+  --color-neon-red: var(--neon-red);
+  --color-neon-yellow: var(--neon-yellow);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/*
+  CTRL+ALT SHAMIL palette: a dark, moody neon theme.
+  The site is dark-only, so :root and .dark share the same values.
+  Primary = pinkish violet. Accents = moody orange, dim pink-red, bright yellow.
+*/
+:root,
+.dark {
+  --background: oklch(0.14 0.025 305);
+  --foreground: oklch(0.96 0.01 320);
+  --card: oklch(0.18 0.03 305);
+  --card-foreground: oklch(0.96 0.01 320);
+  --popover: oklch(0.18 0.03 305);
+  --popover-foreground: oklch(0.96 0.01 320);
+  --primary: oklch(0.7 0.22 328);
+  --primary-foreground: oklch(0.14 0.025 305);
+  --secondary: oklch(0.24 0.04 305);
+  --secondary-foreground: oklch(0.96 0.01 320);
+  --muted: oklch(0.22 0.035 305);
+  --muted-foreground: oklch(0.72 0.03 315);
+  --accent: oklch(0.26 0.06 320);
+  --accent-foreground: oklch(0.96 0.01 320);
+  --destructive: oklch(0.6 0.2 18);
+  --border: oklch(0.7 0.22 328 / 18%);
+  --input: oklch(0.7 0.22 328 / 22%);
+  --ring: oklch(0.7 0.22 328);
+  --neon-orange: oklch(0.72 0.17 50);
+  --neon-red: oklch(0.62 0.2 12);
+  --neon-yellow: oklch(0.91 0.18 100);
+  --chart-1: oklch(0.7 0.22 328);
+  --chart-2: oklch(0.72 0.17 50);
+  --chart-3: oklch(0.62 0.2 12);
+  --chart-4: oklch(0.91 0.18 100);
+  --chart-5: oklch(0.55 0.2 290);
+  --radius: 0.75rem;
+  --sidebar: oklch(0.18 0.03 305);
+  --sidebar-foreground: oklch(0.96 0.01 320);
+  --sidebar-primary: oklch(0.7 0.22 328);
+  --sidebar-primary-foreground: oklch(0.14 0.025 305);
+  --sidebar-accent: oklch(0.26 0.06 320);
+  --sidebar-accent-foreground: oklch(0.96 0.01 320);
+  --sidebar-border: oklch(0.7 0.22 328 / 18%);
+  --sidebar-ring: oklch(0.7 0.22 328);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  html {
+    @apply font-sans scroll-smooth;
+    color-scheme: dark;
+    /* Leave room for the sticky header when jumping to a section. */
+    scroll-padding-top: 4rem;
+  }
+  /* Keep the page still behind an open pop-up. */
+  html:has(dialog[data-lock-scroll][open]) {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  ::selection {
+    background: oklch(0.7 0.22 328 / 35%);
+  }
 }
