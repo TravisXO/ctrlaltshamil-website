@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/optimize-images.mjs",
-    "preview": "wrangler pages dev --port 3100",
-    "deploy": "npm run build && wrangler pages deploy",
+    "preview": "wrangler dev --port 3100",
+    "deploy": "npm run build && wrangler deploy",
     "lint": "eslint"
   },
   "dependencies": {

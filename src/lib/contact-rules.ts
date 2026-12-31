@@ -1,5 +1,5 @@
 // Shared by the form (src/components/site/contact-form.tsx) and the
-// Cloudflare function that sends it (functions/api/contact.ts).
+// Cloudflare function that sends it (worker/contact.ts).
 // Relative imports only, so Cloudflare can bundle it too.
 import { SERVICE_OPTIONS } from "../components/site/contact-data";
 

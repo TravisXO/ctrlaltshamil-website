@@ -2,7 +2,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   // Builds every page ahead of time into the "out" folder, which Cloudflare
-  // Pages serves for free. The contact form runs separately, from functions/.
+  // serves for free. The contact form runs separately, from worker/.
   output: "export",
   images: {
     // Screenshots are shrunk and turned into WebP during the build

@@ -65,7 +65,7 @@ function Key({ children }: { children: React.ReactNode }) {
 
 /**
  * The contact form, styled as a message window. It checks itself before
- * sending, sends to /api/contact (functions/api/contact.ts) and swaps to a
+ * sending, sends to /api/contact (worker/contact.ts) and swaps to a
  * thank-you once sent.
  */
 export function ContactForm() {

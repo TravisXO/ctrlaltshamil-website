@@ -1,8 +1,8 @@
-// Cloudflare Pages Function: receives the contact form at /api/contact and
-// emails it to you through Resend (https://resend.com).
+// Receives the contact form at /api/contact and emails it to you through
+// Resend (https://resend.com).
 //
-// Set these in Cloudflare (your Pages project → Settings → Variables and
-// Secrets), or in .dev.vars to try it on your computer:
+// Set these in Cloudflare (your Worker → Settings → Variables and Secrets),
+// or in .dev.vars to try it on your computer:
 //   RESEND_API_KEY      as a secret
 //   CONTACT_TO_EMAIL    the inbox that receives messages
 //   CONTACT_FROM_EMAIL  the sender, on a domain verified in Resend
@@ -10,9 +10,9 @@ import {
   checkContact,
   knownService,
   type ContactState,
-} from "../../src/lib/contact-rules";
+} from "../src/lib/contact-rules";
 
-interface Env {
+export interface ContactEnv {
   RESEND_API_KEY?: string;
   CONTACT_TO_EMAIL?: string;
   CONTACT_FROM_EMAIL?: string;
@@ -29,13 +29,7 @@ const escapeHtml = (s: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
 
-export async function onRequestPost({
-  request,
-  env,
-}: {
-  request: Request;
-  env: Env;
-}) {
+export async function sendContact(request: Request, env: ContactEnv) {
   let form: FormData;
   try {
     form = await request.formData();
